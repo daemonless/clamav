@@ -18,13 +18,28 @@ Open-source anti-virus engine: clamd scans files and mail over TCP, with freshcl
 | **Source** | [https://github.com/Cisco-Talos/clamav](https://github.com/Cisco-Talos/clamav) |
 | **Website** | [https://www.clamav.net/](https://www.clamav.net/) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Production stability. |
-| `latest` / `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
+## First start
+
+The image ships a signature database. On first start it is copied into
+`/config/db`, so clamd is scanning within seconds, and freshclam then
+brings it up to date. Keep `/config` on a persistent volume: ClamAV's
+mirrors rate-limit hosts that re-download the whole database repeatedly.
+
+## Connecting
+
+Scanners talk to clamd directly on TCP port `3310`. Mail servers that speak
+the milter protocol (Stalwart, Postfix, Sendmail) use `clamav-milter` on
+port `7357` instead; it rejects infected messages during the SMTP session.
+To check clamd from the host:
+`podman exec clamav clamdscan --ping 1 --config-file=/config/clamd.conf`.
+
+## Memory
+
+clamd keeps every signature in RAM, and while it reloads after an update it
+briefly holds two copies. Give the container a few GB of headroom.
 
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -112,6 +127,14 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
+### Fjord
+
+Install and manage **ClamAV** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install clamav
+```
+
 ### Bastille
 
 > [!WARNING]
@@ -158,26 +181,11 @@ Save as `bastille-compose.yml`, then run `bastille up`.
 | `3310` | TCP | clamd TCP socket (INSTREAM scanning) |
 | `7357` | TCP | clamav-milter, for MTAs such as Stalwart or Postfix |
 
-## First start
-
-The image ships a signature database. On first start it is copied into
-`/config/db`, so clamd is scanning within seconds, and freshclam then
-brings it up to date. Keep `/config` on a persistent volume: ClamAV's
-mirrors rate-limit hosts that re-download the whole database repeatedly.
-
-## Connecting
-
-Scanners talk to clamd directly on TCP port `3310`. Mail servers that speak
-the milter protocol (Stalwart, Postfix, Sendmail) use `clamav-milter` on
-port `7357` instead; it rejects infected messages during the SMTP session.
-To check clamd from the host:
-`podman exec clamav clamdscan --ping 1 --config-file=/config/clamd.conf`.
-
-## Memory
-
-clamd keeps every signature in RAM, and while it reloads after an update it
-briefly holds two copies. Give the container a few GB of headroom.
-
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Production stability. |
+| `latest` / `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
 
 **Architectures:** amd64, aarch64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
