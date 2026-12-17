@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-15T10:49:32Z",
+  "generated": "2026-12-17T11:37:38Z",
   "image": "clamav",
   "tags": {
     "pkg-aarch64": {
       "app_version": "1.5.5_1,1",
       "arch": "aarch64",
-      "generated": "2026-12-15T10:46:58Z",
+      "generated": "2026-12-17T11:35:00Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -452,7 +452,7 @@
     "pkg-latest-aarch64": {
       "app_version": "1.5.5_1,1",
       "arch": "aarch64",
-      "generated": "2026-12-15T10:47:02Z",
+      "generated": "2026-12-17T11:35:05Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
