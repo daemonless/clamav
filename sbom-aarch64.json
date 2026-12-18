@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-17T11:37:38Z",
+  "generated": "2026-12-18T16:32:50Z",
   "image": "clamav",
   "tags": {
     "pkg-aarch64": {
       "app_version": "1.5.5_1,1",
       "arch": "aarch64",
-      "generated": "2026-12-17T11:35:00Z",
+      "generated": "2026-12-18T16:30:32Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -273,7 +273,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -452,7 +452,7 @@
     "pkg-latest-aarch64": {
       "app_version": "1.5.5_1,1",
       "arch": "aarch64",
-      "generated": "2026-12-17T11:35:05Z",
+      "generated": "2026-12-18T16:30:36Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -734,7 +734,7 @@
               "MIT"
             ],
             "name": "curl",
-            "version": "8.23.0_1"
+            "version": "8.24.0"
           },
           {
             "licenses": [
@@ -814,7 +814,7 @@
               "LGPL3+"
             ],
             "name": "libunistring",
-            "version": "1.4.2_1"
+            "version": "1.5"
           },
           {
             "licenses": [
@@ -871,7 +871,7 @@
               "BSD3CLAUSE"
             ],
             "name": "zstd",
-            "version": "1.5.7_3"
+            "version": "1.6.0_1"
           }
         ],
         "go": [],
