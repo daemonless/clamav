@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T11:25:25Z",
+  "generated": "2026-12-18T15:31:59Z",
   "image": "clamav",
   "tags": {
     "pkg-amd64": {
@@ -450,9 +450,9 @@
       }
     },
     "pkg-latest-amd64": {
-      "app_version": "1.5.5_1,1",
+      "app_version": "1.5.5_2,1",
       "arch": "amd64",
-      "generated": "2026-12-15T10:13:56Z",
+      "generated": "2026-12-18T15:31:07Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -720,21 +720,21 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
               "GPLv2"
             ],
             "name": "clamav",
-            "version": "1.5.5_1,1"
+            "version": "1.5.5_2,1"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "curl",
-            "version": "8.23.0_1"
+            "version": "8.24.0"
           },
           {
             "licenses": [
