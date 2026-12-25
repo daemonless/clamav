@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-18T16:32:50Z",
+  "generated": "2026-12-25T10:50:27Z",
   "image": "clamav",
   "tags": {
     "pkg-aarch64": {
       "app_version": "1.5.5_1,1",
       "arch": "aarch64",
-      "generated": "2026-12-18T16:30:32Z",
+      "generated": "2026-12-25T10:48:29Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -287,7 +287,7 @@
               "MIT"
             ],
             "name": "curl",
-            "version": "8.23.0_1"
+            "version": "8.24.0"
           },
           {
             "licenses": [
@@ -450,9 +450,9 @@
       }
     },
     "pkg-latest-aarch64": {
-      "app_version": "1.5.5_1,1",
+      "app_version": "1.5.5_2,1",
       "arch": "aarch64",
-      "generated": "2026-12-18T16:30:36Z",
+      "generated": "2026-12-25T10:48:35Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -727,7 +727,7 @@
               "GPLv2"
             ],
             "name": "clamav",
-            "version": "1.5.5_1,1"
+            "version": "1.5.5_2,1"
           },
           {
             "licenses": [
@@ -835,7 +835,7 @@
               "BSD3CLAUSE"
             ],
             "name": "pcre2",
-            "version": "10.49_1"
+            "version": "10.50"
           },
           {
             "licenses": [
