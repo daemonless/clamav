@@ -3,7 +3,7 @@ name: clamav
 x-daemonless:
   title: "ClamAV"
   icon: ":material-shield-bug:"
-  category: "Infrastructure"
+  category: "Security"
   description: "Open-source anti-virus engine: clamd scans files and mail over TCP, with freshclam keeping signatures current."
   upstream_url: "https://github.com/Cisco-Talos/clamav"
   web_url: "https://www.clamav.net/"
